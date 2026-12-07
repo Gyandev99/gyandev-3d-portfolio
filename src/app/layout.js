@@ -38,17 +38,78 @@ const roboto = Roboto({
 });
 
 export const metadata = {
-  title: "GyanDev | 3D Interactive Project Launcher",
+  title: "GyanDev (Gyan Dev) | Full-Stack, AI/ML & 3D Web Developer Portfolio",
   description:
-    "3D Interactive Developer Portfolio & Project Order Launcher with multiple themes and live typography.",
+    "Official 3D portfolio of GyanDev (Gyan Dev) — Full-Stack Developer, AI/ML Engineer, Android App Creator (StrictLock), and Three.js / React Three Fiber 3D WebGL Designer.",
+    keywords: [
+    "GyanDev",
+    "Gyan Dev",
+    "Gy Dev",
+    "Gyan",
+    "Dev",
+    "Gyan developer",
+    "Dev portfolio",
+    "GyanDev 3D portfolio",
+    "Full Stack Developer India",
+    "AI ML Engineer",
+    "Ai Automation Engineer",
+    "Android App Developer StrictLock",
+    "Three.js React Three Fiber Portfolio",
+  ],
+  authors: [{ name: "GyanDev", url: "https://gyandev-portfolio9.vercel.app" }],
+  creator: "GyanDev",
+  openGraph: {
+    title: "GyanDev | gyandev-portfolio9 & Interactive Portfolio",
+    description:
+      "Explore interactive 3D projects, Android apps (StrictLock), AI/ML solutions, and Full-Stack development work by GyanDev.",
+    url: "https://gyandev-portfolio9.vercel.app",
+    siteName: "gyandev-portfolio9",
+    type: "website",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
-export default function RootLayout({ children }) {
+export default function RootLayout({ 
+  
+  children }) 
+
+   {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "GyanDev",
+    alternateName: ["Gyan Dev", "Gyan", "Dev", "Gy Dev", "Gyandev99"],
+    url: "https://gyandev-portfolio9.vercel.app",
+    jobTitle: "Full-Stack Developer, AI/ML Engineer & 3D Web Developer",
+    knowsAbout: [
+      "Full-Stack Web Development",
+      "Next.js",
+      "React Three Fiber",
+      "Three.js",
+      "Artificial Intelligence & Machine Learning",
+      "Android App Development",
+      "Node.js",
+      "MongoDB",
+    ],
+    sameAs: [
+      "https://github.com/Gyandev99",
+    ],
+  };
+
   return (
     <html
       lang="en"
       className={`${poppins.variable} ${montserrat.variable} ${orbitron.variable} ${raleway.variable} ${roboto.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="min-h-full bg-[#070709] text-white overflow-hidden">
         {children}
       </body>
