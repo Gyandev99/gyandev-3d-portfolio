@@ -81,16 +81,16 @@ export const siteConfig = {
 
   profile: {
     brandName: "GyanDev",
-    initials: "GY",
+    initials: "Gy",
     roleBadge: "FULL-STACK • ANDROID • AI AUTOMATION",
     headline: "Building High-Impact Web, Mobile & AI Products",
     subHeadline:
-      "B.Tech CS Engineer specializing in Next.js full-stack architectures, native Android security apps, and intelligent AI workflow automation.",
+      "CS Engineer specializing in Next.js full-stack architectures, native Android security apps, and intelligent AI workflow automation.",
     availability: "Available for Software Roles & Custom Builds",
-    whatsappNumber: "919999999999",
+    whatsappNumber: "+919217201959",
     email: "aajtech21@gmail.com",
     githubUrl: "https://github.com/Gyandev99",
-    linkedinUrl: "https://linkedin.com",
+    linkedinUrl: "https://www.linkedin.com/in/gyandev99",
   },
 
   // Strictly 4 Unified Camera Zones (Matches Top Bar & Bottom Dock)
@@ -158,6 +158,7 @@ export const siteConfig = {
     "Gemini API & OpenCV",
     "Git & GitHub CI/CD",
     "REST APIs & Auth",
+    "Ai AutoMation"
   ],
 
   achievements: [

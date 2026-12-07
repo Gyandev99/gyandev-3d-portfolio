@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, Suspense } from "react";
 import * as THREE from "three";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import {
@@ -138,31 +138,55 @@ function LaunchpadStage({ theme, activeStationId, onSelectProject, onSelectStati
           ZONE 01: HOME HERO STAGE [1.85, -0.1, 0]
          ========================================================= */}
       <group position={[1.85, -0.1, 0]}>
-        <Text
-          position={[0, 2.25, -0.4]}
-          fontSize={0.42}
-          letterSpacing={0.14}
-          color="#ffffff"
-          anchorX="center"
-          anchorY="middle"
-          outlineWidth={0.015}
-          outlineColor="#000000"
-        >
-          {siteConfig.profile.brandName.toUpperCase()}
-        </Text>
+        <Suspense fallback={null}>
+          {/* Bold 3D Extruded GYANDEV Title (Multi-Layer Z-Depth + Theme Rim) */}
+          <group position={[0, 2.32, -0.35]}>
+            {/* Layer 1: Deep Dark 3D Back Extrusion */}
+            <Text
+              position={[0.035, -0.035, -0.08]}
+              fontSize={0.54}
+              fontWeight={900}
+              letterSpacing={0.14}
+              color="#09090b"
+              anchorX="center"
+              anchorY="middle"
+              outlineWidth={0.025}
+              outlineColor="#000000"
+            >
+              {siteConfig.profile.brandName.toUpperCase()}
+            </Text>
 
-        <Text
-          position={[0, 1.82, -0.4]}
-          fontSize={0.22}
-          letterSpacing={0.18}
-          color={theme.primary}
-          anchorX="center"
-          anchorY="middle"
-          outlineWidth={0.01}
-          outlineColor="#000000"
-        >
-          3D DEV STUDIO
-        </Text>
+            {/* Layer 2: Theme-Colored 3D Metallic Side Bevel */}
+            <Text
+              position={[0.018, -0.018, -0.04]}
+              fontSize={0.54}
+              fontWeight={900}
+              letterSpacing={0.14}
+              color={theme.primary}
+              anchorX="center"
+              anchorY="middle"
+              outlineWidth={0.02}
+              outlineColor={theme.secondary}
+            >
+              {siteConfig.profile.brandName.toUpperCase()}
+            </Text>
+
+            {/* Layer 3: Crisp Bold White Front Face */}
+            <Text
+              position={[0, 0, 0]}
+              fontSize={0.54}
+              fontWeight={900}
+              letterSpacing={0.14}
+              color="#ffffff"
+              anchorX="center"
+              anchorY="middle"
+              outlineWidth={0.016}
+              outlineColor="#0f172a"
+            >
+              {siteConfig.profile.brandName.toUpperCase()}
+            </Text>
+          </group>
+        </Suspense>
 
         <mesh position={[0, 1.85, -1.2]} rotation={[Math.PI / 2.25, 0.08, 0]} scale={[3.2, 1.2, 1]}>
           <torusGeometry args={[1, 0.015, 16, 100]} />
@@ -210,19 +234,20 @@ function LaunchpadStage({ theme, activeStationId, onSelectProject, onSelectStati
           ZONE 02: SKILLS & MILESTONES TOWERS [-13.6, 0, -3]
          ========================================================= */}
       <group position={[-13.6, 0, -3]} onClick={() => onSelectStation("skills")}>
-        {/* 3D Headline matching Zone 01 & Zone 04 */}
-        <Text
-          position={[0, 2.62, 0]}
-          fontSize={0.26}
-          letterSpacing={0.14}
-          color={theme.primary}
-          anchorX="center"
-          anchorY="middle"
-          outlineWidth={0.012}
-          outlineColor="#000000"
-        >
-          SKILLS &amp; MILESTONES
-        </Text>
+        <Suspense fallback={null}>
+          <Text
+            position={[0, 2.62, 0]}
+            fontSize={0.26}
+            letterSpacing={0.14}
+            color={theme.primary}
+            anchorX="center"
+            anchorY="middle"
+            outlineWidth={0.012}
+            outlineColor="#000000"
+          >
+            SKILLS &amp; MILESTONES
+          </Text>
+        </Suspense>
 
         {[
           { h: 1.05, tag: "STRICT-LOCK" },
@@ -249,18 +274,20 @@ function LaunchpadStage({ theme, activeStationId, onSelectProject, onSelectStati
                 <meshBasicMaterial color={theme.primary} toneMapped={false} />
               </mesh>
 
-              <Text
-                position={[0, item.h / 2 + 0.44, 0]}
-                fontSize={0.11}
-                letterSpacing={0.08}
-                color={theme.primary}
-                anchorX="center"
-                anchorY="middle"
-                outlineWidth={0.008}
-                outlineColor="#000000"
-              >
-                {item.tag}
-              </Text>
+              <Suspense fallback={null}>
+                <Text
+                  position={[0, item.h / 2 + 0.44, 0]}
+                  fontSize={0.11}
+                  letterSpacing={0.08}
+                  color={theme.primary}
+                  anchorX="center"
+                  anchorY="middle"
+                  outlineWidth={0.008}
+                  outlineColor="#000000"
+                >
+                  {item.tag}
+                </Text>
+              </Suspense>
             </group>
           );
         })}
@@ -270,93 +297,103 @@ function LaunchpadStage({ theme, activeStationId, onSelectProject, onSelectStati
           ZONE 03: INTERACTIVE 3D PROJECT VAULT [Z = -21]
          ========================================================= */}
       <group>
-        {/* 3D Headline matching Zone 01 & Zone 04 */}
-        <Text
-          position={[0, 2.38, -21]}
-          fontSize={0.28}
-          letterSpacing={0.16}
-          color={theme.primary}
-          anchorX="center"
-          anchorY="middle"
-          outlineWidth={0.012}
-          outlineColor="#000000"
-        >
-          3D PROJECT VAULT
-        </Text>
+        <Suspense fallback={null}>
+          <Text
+            position={[0, 2.38, -21]}
+            fontSize={0.28}
+            letterSpacing={0.16}
+            color={theme.primary}
+            anchorX="center"
+            anchorY="middle"
+            outlineWidth={0.012}
+            outlineColor="#000000"
+          >
+            PROJECT VAULT
+          </Text>
+        </Suspense>
 
-        {projectsData.map((proj) => {
+        {projectsData.map((proj, index) => {
           const isHovered = hoveredProjId === proj.id;
           return (
-            <group
+            <Float
               key={proj.id}
-              position={proj.position3D}
-              rotation={proj.rotation3D || [0, 0, 0]}
-              scale={isHovered ? 1.05 : 1}
-              onPointerOver={(e) => {
-                e.stopPropagation();
-                setHoveredProjId(proj.id);
-                document.body.style.cursor = "pointer";
-              }}
-              onPointerOut={() => {
-                setHoveredProjId(null);
-                document.body.style.cursor = "grab";
-              }}
-              onClick={(e) => {
-                e.stopPropagation();
-                onSelectProject(proj);
-              }}
+              speed={1.6 + index * 0.25}
+              rotationIntensity={isHovered ? 0.04 : 0.14}
+              floatIntensity={isHovered ? 0.08 : 0.28}
+              floatingRange={[-0.08, 0.08]}
             >
-              <RoundedBox args={[2.15, 1.4, 0.14]} radius={0.08}>
-                <meshStandardMaterial
-                  color={isHovered ? "#4b5563" : "#374151"}
-                  metalness={0.55}
-                  roughness={0.35}
-                  emissive={isHovered ? theme.primary : "#1f2937"}
-                  emissiveIntensity={isHovered ? 0.25 : 0.15}
-                />
-                <Edges color={isHovered ? theme.primary : theme.secondary} />
-              </RoundedBox>
-
-              {/* Native 3D Text inside Grey Card (Zero HTML/DOM removeChild crash) */}
-              <Text
-                position={[0, 0.22, 0.09]}
-                maxWidth={1.85}
-                textAlign="center"
-                fontSize={0.14}
-                letterSpacing={0.06}
-                color={theme.primary}
-                anchorX="center"
-                anchorY="middle"
-                outlineWidth={0.008}
-                outlineColor="#000000"
+              <group
+                position={proj.position3D}
+                rotation={proj.rotation3D || [0, 0, 0]}
+                scale={isHovered ? 1.06 : 1}
+                onPointerOver={(e) => {
+                  e.stopPropagation();
+                  setHoveredProjId(proj.id);
+                  document.body.style.cursor = "pointer";
+                }}
+                onPointerOut={() => {
+                  setHoveredProjId(null);
+                  document.body.style.cursor = "grab";
+                }}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelectProject(proj);
+                }}
               >
-                {proj.title.toUpperCase()}
-              </Text>
+                <RoundedBox args={[2.15, 1.4, 0.14]} radius={0.08}>
+                  <meshStandardMaterial
+                    color={isHovered ? "#4b5563" : "#374151"}
+                    metalness={0.55}
+                    roughness={0.35}
+                    emissive={isHovered ? theme.primary : "#1f2937"}
+                    emissiveIntensity={isHovered ? 0.28 : 0.15}
+                  />
+                  <Edges color={isHovered ? theme.primary : theme.secondary} />
+                </RoundedBox>
 
-              <Text
-                position={[0, -0.15, 0.09]}
-                maxWidth={1.85}
-                textAlign="center"
-                fontSize={0.1}
-                letterSpacing={0.05}
-                color="#ffffff"
-                anchorX="center"
-                anchorY="middle"
-              >
-                {proj.category.toUpperCase()}
-              </Text>
+                {/* Native 3D Text inside Grey Card */}
+                <Suspense fallback={null}>
+                  <Text
+                    position={[0, 0.22, 0.09]}
+                    maxWidth={1.85}
+                    textAlign="center"
+                    fontSize={0.14}
+                    letterSpacing={0.06}
+                    color={theme.primary}
+                    anchorX="center"
+                    anchorY="middle"
+                    outlineWidth={0.008}
+                    outlineColor="#000000"
+                  >
+                    {proj.title.toUpperCase()}
+                  </Text>
 
-              <Text
-                position={[0, -0.44, 0.09]}
-                fontSize={0.085}
-                letterSpacing={0.08}
-                color={theme.primary}
-                anchorX="center"
-                anchorY="middle"
-              >
-                {isHovered ? "[ OPEN DETAILS ]" : "CLICK TO INSPECT"}
-              </Text>
-            </group>
+                  <Text
+                    position={[0, -0.15, 0.09]}
+                    maxWidth={1.85}
+                    textAlign="center"
+                    fontSize={0.1}
+                    letterSpacing={0.05}
+                    color="#ffffff"
+                    anchorX="center"
+                    anchorY="middle"
+                  >
+                    {proj.category.toUpperCase()}
+                  </Text>
+
+                  <Text
+                    position={[0, -0.44, 0.09]}
+                    fontSize={0.085}
+                    letterSpacing={0.08}
+                    color={theme.primary}
+                    anchorX="center"
+                    anchorY="middle"
+                  >
+                    {isHovered ? "[ OPEN DETAILS ]" : "CLICK TO INSPECT"}
+                  </Text>
+                </Suspense>
+              </group>
+            </Float>
           );
         })}
       </group>
@@ -365,18 +402,20 @@ function LaunchpadStage({ theme, activeStationId, onSelectProject, onSelectStati
           ZONE 04: HIRE / CONTACT LAUNCHPAD BEACON [15.4, -0.1, -4]
          ========================================================= */}
       <group position={[15.4, -0.1, -4]}>
-        <Text
-          position={[0, 2.15, 0]}
-          fontSize={0.28}
-          letterSpacing={0.16}
-          color={theme.primary}
-          anchorX="center"
-          anchorY="middle"
-          outlineWidth={0.012}
-          outlineColor="#000000"
-        >
-          LET&apos;S BUILD TOGETHER
-        </Text>
+        <Suspense fallback={null}>
+          <Text
+            position={[0, 2.15, 0]}
+            fontSize={0.28}
+            letterSpacing={0.16}
+            color={theme.primary}
+            anchorX="center"
+            anchorY="middle"
+            outlineWidth={0.012}
+            outlineColor="#000000"
+          >
+            LET&apos;S BUILD TOGETHER
+          </Text>
+        </Suspense>
 
         <mesh ref={beaconRef} position={[0, 0.95, 0]}>
           <octahedronGeometry args={[0.95, 0]} />
@@ -445,7 +484,7 @@ export default function Scene3D({
   const theme = siteConfig.themes[currentTheme] || siteConfig.themes.blackGoldPro;
 
   return (
-    <div className="fixed inset-0 w-screen h-screen cursor-grab active:cursor-grabbing">
+    <div className="fixed inset-0 w-screen h-screen touch-none cursor-grab active:cursor-grabbing">
       <Canvas
         dpr={[1, 2]}
         gl={{
@@ -459,24 +498,26 @@ export default function Scene3D({
         <color attach="background" args={[theme.bg]} />
         <fog attach="fog" args={[theme.bg, 14, 38]} />
 
-        <Environment resolution={128}>
-          <Lightformer
-            form="rect"
-            intensity={2.2}
-            color="#ffffff"
-            position={[4, 6, 4]}
-            scale={[8, 4, 1]}
-            target={[1.85, 0.5, 0]}
-          />
-          <Lightformer
-            form="rect"
-            intensity={1.6}
-            color={theme.primary}
-            position={[-4, 3, 2]}
-            scale={[6, 4, 1]}
-            target={[1.85, 0.5, 0]}
-          />
-        </Environment>
+        <Suspense fallback={null}>
+          <Environment resolution={128}>
+            <Lightformer
+              form="rect"
+              intensity={2.2}
+              color="#ffffff"
+              position={[4, 6, 4]}
+              scale={[8, 4, 1]}
+              target={[1.85, 0.5, 0]}
+            />
+            <Lightformer
+              form="rect"
+              intensity={1.6}
+              color={theme.primary}
+              position={[-4, 3, 2]}
+              scale={[6, 4, 1]}
+              target={[1.85, 0.5, 0]}
+            />
+          </Environment>
+        </Suspense>
 
         <ambientLight intensity={0.25} />
         <directionalLight position={[5, 8, 5]} intensity={2.6} color="#ffffff" />
